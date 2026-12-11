@@ -1,0 +1,15 @@
+services:
+  basededatos:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tienda
+      POSTGRES_USER: erick
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres_tienda:/var/lib/postgresql/data
+
+volumes:
+  postgres_tienda:
