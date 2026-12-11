@@ -1,9 +1,11 @@
-from tienda.jwt import decode, encode
+from tienda.middlewares.auth import AuthDep, UsuarioActualDep
+from tienda.jwt import decode, encode, verify_token
 from tienda.schema.output.productos import MensajeBasico
 from tienda.hashing import pwd
 from sqlmodel import select
 from tienda.models.usuario import Usuario
 from tienda.schema.input.usuario import UsuarioRegistro, UsuarioLogin
+from tienda.schema.output.usuarios import MeResponse
 from tienda.db import SessionDep
 from fastapi import APIRouter, HTTPException
 
@@ -60,3 +62,12 @@ def login(
     return {
         "token": token
     }
+
+@router.get('/me')
+def me(usuario: UsuarioActualDep) -> MeResponse:
+    return MeResponse(
+        id=usuario.id,
+        nombre=usuario.nombre,
+        email=usuario.email,
+        role=usuario.role
+    )

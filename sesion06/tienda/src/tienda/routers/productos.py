@@ -1,3 +1,4 @@
+from tienda.middlewares.auth import AdminDep
 from sqlmodel import select
 from tienda.db import SessionDep
 from tienda.models.producto import Producto as ProductoModel
@@ -19,8 +20,13 @@ def obtener_todos_los_productos(
 @router.post("/productos")
 def crear_un_producto(
     datos: NuevoProducto,
+    usuario: AdminDep,
     session: SessionDep
 ) -> MensajeBasico:
+    """Tu necesitas usar un usuario **administrador** para el uso de este recurso
+        - Primer elemento
+        - Segundo elemento
+    """
     nuevo_producto = ProductoModel(
         nombre=datos.nombre,
         precio=datos.precio
@@ -61,6 +67,7 @@ def informacion_del_producto(session: SessionDep, id: int) -> ProductoResponse:
 @router.put("/productos/{id}")
 def actualizar_producto(
     session: SessionDep,
+    usuario: AdminDep,
     id: str,
     datos: ActualizarProducto
 ) -> MensajeBasico:
@@ -79,6 +86,7 @@ def actualizar_producto(
 @router.delete("/productos/{id}")
 def eliminar_producto(
     session: SessionDep,
+    usuario: AdminDep,
     id: str
 ) -> MensajeBasico:
     producto = obtener_producto(session, id)

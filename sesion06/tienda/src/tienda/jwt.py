@@ -1,8 +1,9 @@
-from authlib.jose.errors import BadSignatureError
 import time
-from authlib.jose import jwt, JWTClaims
+from joserfc.errors import InvalidPayloadError, BadSignatureError
+from joserfc import jwt, jwk
 
 JWT_SECRET="rNtHXk068uZaVIxjvy9EVg0KsY-QepgTuLjILLR1VhHRcHPR58pfrrQq12YY_0vCCDj83yFd91YaOCml61nGmQ"
+key = jwk.import_key(JWT_SECRET, "oct")
 
 def encode(data: dict) -> str:
     payload = {
@@ -11,15 +12,16 @@ def encode(data: dict) -> str:
     }
 
     return jwt.encode({
-        "alg": "HS256",
-        "type": "JWT"
-    }, payload=payload, key=JWT_SECRET).decode('utf-8')
+        "alg": "HS256"
+    }, payload, key)
 
 def decode(
     token: str
-) -> JWTClaims | None:
+) -> jwt.Token | None:
     try:
-        return jwt.decode(token, key=JWT_SECRET)
+        return jwt.decode(token, key)
+    except InvalidPayloadError:
+        return None
     except BadSignatureError:
         return None
 
