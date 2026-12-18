@@ -128,7 +128,7 @@ btnLogin.addEventListener("click", async () => {
             "Accept": "application/json"
         },
         body: JSON.stringify({ email, password })
-    }).then(d.json())
+    }).then(d => d.json())
     .then(data => {
         console.log("Hola")
         token = data.token
